@@ -104,12 +104,50 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20 gap-3">
 <!-- Brand Logo -->
-        <a href="#home" class="flex items-center group focus:outline-none shrink-0">
-          <img
-            src="logo_pearlssolarenergy.jpeg.jpeg"
-            alt="PEARLS SOLAR ENERGY"
-            class="h-11 sm:h-12 w-auto object-contain mix-blend-multiply transition-transform group-hover:scale-105"
-          />
+        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+          <!-- Sun & Pearl Vector Symbol (Transparent Background) -->
+          <svg class="h-11 sm:h-[52px] w-auto shrink-0 transition-transform group-hover:scale-105" viewBox="3 7 78 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <mask id="pearls-sun-mask">
+                <rect x="0" y="0" width="85" height="80" fill="white" />
+                <circle cx="59" cy="40" r="20.2" fill="black" />
+              </mask>
+              <clipPath id="pearls-lens-clip">
+                <circle cx="59" cy="40" r="16.2" />
+              </clipPath>
+            </defs>
+            <!-- Sun Rays -->
+            <g stroke="#EAB308" stroke-width="3.2" stroke-linecap="round">
+              <line x1="46.8" y1="58.6" x2="50.8" y2="65.5" />
+              <line x1="36.0" y1="61.5" x2="36.0" y2="69.5" />
+              <line x1="25.2" y1="58.6" x2="21.2" y2="65.5" />
+              <line x1="17.4" y1="50.8" x2="10.5" y2="54.8" />
+              <line x1="14.5" y1="40.0" x2="6.5" y2="40.0" />
+              <line x1="17.4" y1="29.2" x2="10.5" y2="25.2" />
+              <line x1="25.2" y1="21.4" x2="21.2" y2="14.5" />
+              <line x1="36.0" y1="18.5" x2="36.0" y2="10.5" />
+              <line x1="46.8" y1="21.4" x2="50.8" y2="14.5" />
+            </g>
+            <!-- Yellow Sun Body -->
+            <circle cx="36" cy="40" r="17.5" fill="#F5BC22" mask="url(#pearls-sun-mask)" />
+            <!-- Green Overlap Leaf -->
+            <circle cx="36" cy="40" r="17.5" fill="#38A85F" clip-path="url(#pearls-lens-clip)" />
+            <!-- Blue Pearl Ring -->
+            <circle cx="59" cy="40" r="17.5" stroke="#4A6B94" stroke-width="3.4" />
+          </svg>
+
+          <!-- Brand Typography -->
+          <div class="flex flex-col leading-none select-none">
+            <span class="text-[22px] sm:text-[26px] font-extrabold tracking-[0.06em] text-[#2B3A42]">
+              PEARLS
+            </span>
+            <span class="text-[10.5px] sm:text-[12px] font-semibold tracking-[0.14em] text-[#2B3A42] mt-[2px]">
+              SOLAR ENERGY
+            </span>
+            <span class="text-[7.5px] sm:text-[8.5px] font-medium tracking-[0.04em] text-slate-500 mt-[3px]">
+              PEARLS LTD • KIGALI, RWANDA
+            </span>
+          </div>
         </a>
 
         <!-- Desktop Navigation Links -->
