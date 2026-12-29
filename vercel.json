@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/logo_pearlssolarenergy.jpeg.jpeg",
+      "destination": "/logo_pearlssolarenergy.jpeg",
+      "permanent": true
+    }
+  ]
+}
