@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JV15WW8Q72"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-JV15WW8Q72');
+  </script>
   <title>PEARLS SOLAR ENERGY | 24/7 Solar Power &amp; Energy Storage in Kigali, Rwanda</title>
   <meta
     name="description"
@@ -1774,6 +1784,7 @@
       function openSpecModal(modelKey) {
         const p = PRODUCTS[modelKey];
         if (!p) return;
+        trackEvent('view_specs', { model: p.id, model_name: p.name });
         specModalTitle.textContent = `${p.category} — ${p.name}`;
         const waText = encodeURIComponent(
           `Hello PEARLS Solar Energy, I would like a quote for the ${p.name} (${p.category}) — Battery: ${p.batteryConfig}, Solar Panels: ${p.panelConfig}.`
@@ -2079,6 +2090,7 @@
           });
           renderAppliances();
           recalculate();
+          trackEvent('calculator_preset', { preset: btn.dataset.preset });
         });
       });
 
@@ -2099,6 +2111,11 @@
           `• Recommended Model: ${latestCalculation.recommendedModel}\n\n` +
           `Please share pricing, availability, and Silverback Mall demo details.`;
 
+        trackEvent('calculator_whatsapp_send', {
+          recommended_model: latestCalculation.recommendedModel,
+          total_watts: latestCalculation.totalWatts,
+          daily_kwh: Number(latestCalculation.dailyKwh.toFixed(2)),
+        });
         window.open(`https://wa.me/${UNIFIED_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -2151,6 +2168,7 @@
         const vals = readFormValues();
         if (!validateForm(vals)) return;
         const text = buildInquiryText(vals);
+        trackEvent('quote_form_submit', { method: 'whatsapp', model: vals.model });
         window.open(`https://wa.me/${UNIFIED_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -2164,6 +2182,7 @@
         formMailtoLink.href = mailtoUrl;
         formSuccessBox.classList.remove('hidden');
         formSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        trackEvent('quote_form_submit', { method: 'email', model: vals.model });
         window.location.href = mailtoUrl;
       });
 
@@ -2237,6 +2256,42 @@
         window.addEventListener('scroll', updateFloatingWa, { passive: true });
         updateFloatingWa();
       }
+
+      // ---------------------------------------------------------------------
+      // 10. GOOGLE ANALYTICS 4 (GA4) CONVERSION EVENT TRACKING
+      // ---------------------------------------------------------------------
+      function trackEvent(eventName, params) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      }
+
+      function getLinkPlacement(link) {
+        if (link.closest('#floating-whatsapp')) return 'floating_button';
+        if (link.closest('#spec-modal')) return 'spec_modal';
+        if (link.closest('header')) return 'header';
+        if (link.closest('footer')) return 'footer';
+        const section = link.closest('section[id]');
+        return section ? section.id : 'top_bar';
+      }
+
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const placement = getLinkPlacement(link);
+        const label = (link.textContent || link.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+
+        if (href.includes('wa.me/')) {
+          trackEvent('whatsapp_click', { placement, link_text: label });
+        } else if (href.startsWith('tel:')) {
+          trackEvent('phone_click', { placement, link_text: label });
+        } else if (href.startsWith('mailto:')) {
+          trackEvent('email_click', { placement, link_text: label });
+        } else if (href.includes('google.com/maps')) {
+          trackEvent('maps_click', { placement, link_text: label });
+        }
+      });
 
       document.getElementById('footer-year').textContent = new Date().getFullYear();
     })();
