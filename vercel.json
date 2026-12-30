@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/logo_pearlssolarenergy.jpeg.jpeg",
