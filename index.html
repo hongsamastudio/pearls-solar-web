@@ -87,6 +87,9 @@
           "@type": "Country",
           "name": "Rwanda"
         },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61597396341841"
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Mobile & Portable Solar Power Systems in Kigali, Rwanda",
@@ -1362,6 +1365,26 @@
                     </a>
                   </div>
                 </div>
+
+                <!-- Facebook -->
+                <div class="flex items-start gap-3.5 px-1">
+                  <div class="w-10 h-10 rounded-xl bg-emeraldbrand-900/10 text-emeraldbrand-900 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z" />
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Facebook</div>
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61597396341841"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-emeraldbrand-950 hover:text-solar-600 block mt-0.5"
+                    >
+                      Pearls SOLAR Energy &rarr;
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1652,6 +1675,17 @@
               Website:
               <a href="https://www.pearlssolarenergy.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-solar-400 transition-colors">
                 www.pearlssolarenergy.com
+              </a>
+            </div>
+            <div>
+              Facebook:
+              <a
+                href="https://www.facebook.com/profile.php?id=61597396341841"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-white font-semibold hover:text-solar-400 transition-colors"
+              >
+                Pearls SOLAR Energy
               </a>
             </div>
           </div>
@@ -2520,6 +2554,8 @@
           trackEvent('email_click', { placement, link_text: label });
         } else if (href.includes('google.com/maps')) {
           trackEvent('maps_click', { placement, link_text: label });
+        } else if (href.includes('facebook.com')) {
+          trackEvent('social_click', { platform: 'facebook', placement, link_text: label });
         }
       });
 
